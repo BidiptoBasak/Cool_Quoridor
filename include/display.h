@@ -3,6 +3,6 @@
 
 #include "game.h"
 
-void printboard(const GameState *game);
+void printboard(const GameState *game, const wall *preview);
 
 #endif

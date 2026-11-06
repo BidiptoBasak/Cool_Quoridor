@@ -19,13 +19,18 @@ int main(){
     // readkey();
 
     enum Mode mode = MOVE_MODE;
+    wall preview = {
+        .wall_position = {3,3},
+        .orientation = HORIZONTAL_WALL
+    };
     int invalid_move = 0;
     
 
     while (1){
 
         printf("\033[2J\033[H");
-        printboard(&game);
+        if(mode == WALL_MODE) printboard(&game, &preview);
+        else printboard(&game,NULL);
 
         printf("\nPress M to switch mode, Q to quit\n");
 
@@ -42,6 +47,7 @@ int main(){
         }
 
         fflush(stdout);
+
         int key = readkey();
 
         if(key == EOF || key == 'q'|| key == 'Q'){
@@ -75,7 +81,7 @@ int main(){
         }
 
         if(move_pawn(&game, rowchange, colchange)!=1){
-        invalid_move = 1;
+            invalid_move = 1;
         }
         
     

@@ -15,9 +15,21 @@ typedef struct{
     int wallsremaining;
 }Player;
 
+typedef enum {
+    NO_WALL,
+    HORIZONTAL_WALL,
+    VERTICAL_WALL
+}wall_orientation;
+
+typedef struct{
+    Position wall_position;
+    wall_orientation orientation;
+}wall;
+
 typedef struct{
     Player players[PLAYER_COUNT];
     int currentPlayer;
+    wall_orientation walls[BOARD_SIZE-1][BOARD_SIZE-1];
 }GameState;
 
 void initialize_game(GameState *game);

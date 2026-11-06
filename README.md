@@ -7,7 +7,16 @@
 ---
 
 ### Project Details
-*Include your project details, description, and how to run it here.*
+
+Two Player Quoridor Game
+
+## Controls
+
+ w - Move forward
+ s - Move backward
+ a/d - Move left/right
+ m - switch mode (Move or Wall)
+ q - quit game
 
 ---
 
