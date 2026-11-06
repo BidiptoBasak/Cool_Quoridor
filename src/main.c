@@ -1,0 +1,86 @@
+#include <stdio.h>
+#include "game.h"
+#include "display.h"
+#include "input.h"
+
+enum Mode{
+    MOVE_MODE,
+    WALL_MODE
+};
+
+int main(){
+    #ifdef _WIN32
+        #include<windows.h>
+        SetConsoleOutputCP(CP_UTF8);
+    #endif
+    GameState game;
+
+    initialize_game(&game);
+    // readkey();
+
+    enum Mode mode = MOVE_MODE;
+    int invalid_move = 0;
+    
+
+    while (1){
+
+        printf("\033[2J\033[H");
+        printboard(&game);
+
+        printf("\nPress M to switch mode, Q to quit\n");
+
+        if(invalid_move == 1){
+            printf("Invalid Move\n");
+            invalid_move = 0;
+        }
+
+        if( mode == MOVE_MODE ){
+            printf("Mode: Move");
+        }
+        else if (mode == WALL_MODE){
+            printf("Mode: Wall");
+        }
+
+        fflush(stdout);
+        int key = readkey();
+
+        if(key == EOF || key == 'q'|| key == 'Q'){
+            break;
+        }
+
+        if(key == 'm'|| key == 'M'){
+            if( mode == MOVE_MODE){
+                mode = WALL_MODE;
+            }
+            else{
+                mode = MOVE_MODE;
+            }
+            continue;
+        }
+
+        if(mode == WALL_MODE){
+        continue;
+        }
+
+        int rowchange = 0;
+        int colchange = 0;
+        int forward = (game.currentPlayer == 0) ? 1 : -1;
+
+        switch (key){
+            case 'W': case 'w': rowchange = forward; break;
+            case 'S': case 's': rowchange = -forward; break;
+            case 'A': case 'a': colchange = -1; break;
+            case 'D': case 'd': colchange = 1; break;
+            default: continue;
+        }
+
+        if(move_pawn(&game, rowchange, colchange)!=1){
+        invalid_move = 1;
+        }
+        
+    
+    }
+    
+    return 0;
+}
+
