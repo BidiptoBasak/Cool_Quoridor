@@ -1,4 +1,5 @@
 #include"game.h"
+#include <threads.h>
 
 void initialize_game(GameState *game){
 
@@ -37,4 +38,14 @@ int move_pawn(GameState *game,  int rowchange, int colchange){
     game->currentPlayer = other;
 
     return 1;
+}
+
+void place_wall(GameState *game, const wall *preview){
+
+    int row = preview->wall_position.row;
+    int col = preview->wall_position.col;
+
+    game->wallrowcol[row][col]= preview->orientation;
+    game->currentPlayer = 1-game->currentPlayer;
+
 }

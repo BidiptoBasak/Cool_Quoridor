@@ -29,12 +29,14 @@ typedef struct{
 typedef struct{
     Player players[PLAYER_COUNT];
     int currentPlayer;
-    wall_orientation walls[BOARD_SIZE-1][BOARD_SIZE-1];
+    wall_orientation wallrowcol[BOARD_SIZE-1][BOARD_SIZE-1];
 }GameState;
 
 void initialize_game(GameState *game);
 
 int move_pawn(GameState *game,  int rowchange, int colchange);
+
+void place_wall(GameState *game, const wall *preview);
 
 #endif
 

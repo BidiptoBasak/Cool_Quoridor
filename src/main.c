@@ -19,7 +19,7 @@ int main(){
     // readkey();
 
     enum Mode mode = MOVE_MODE;
-    wall preview = {
+    wall preview ={
         .wall_position = {3,3},
         .orientation = HORIZONTAL_WALL
     };
@@ -65,7 +65,22 @@ int main(){
         }
 
         if(mode == WALL_MODE){
-        continue;
+            
+            Position next = preview.wall_position;
+
+            switch (key){
+            case 'W': case 'w': next.row--; break;
+            case 'S': case 's': next.row++; break;
+            case 'A': case 'a': next.col--; break;
+            case 'D': case 'd': next.col++; break;
+            case '\n':place_wall(&game, &preview);
+                mode=MOVE_MODE;
+                continue;  
+            }
+            
+            preview.wall_position = next;
+
+            continue;
         }
 
         int rowchange = 0;
