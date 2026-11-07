@@ -8,11 +8,14 @@ void printboard(const GameState *game, const wall *preview){
         //Top dashed
         for( int j=0 ; j<BOARD_SIZE ; j++){
             if( preview!=NULL && preview->orientation == HORIZONTAL_WALL && i == preview->wall_position.row+1){
-                if( j == preview->wall_position.col+1){
+                if( j == preview->wall_position.col){
+                    printf("+#######");
+                }
+                else if( j == preview->wall_position.col+1){
                     printf("########");
                 }
+                else printf("+-------");
             }
-            printf("+-------");
 
         }
         printf("+\n");
