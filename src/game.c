@@ -40,12 +40,28 @@ int move_pawn(GameState *game,  int rowchange, int colchange){
     return 1;
 }
 
-void place_wall(GameState *game, const wall *preview){
+int place_wall(GameState *game, const wall *preview){
 
     int row = preview->wall_position.row;
     int col = preview->wall_position.col;
+    int current = game->currentPlayer;
+    wall_orientation orientation = preview->orientation;
 
+    if( game->wallrowcol[row][col] != NO_WALL || game->players[current].wallsremaining <= 0){
+        return 0;
+    }
+
+    if( orientation == HORIZONTAL_WALL && (game->wallrowcol[row][col] == HORIZONTAL_WALL || game->wallrowcol[row][col+1] == HORIZONTAL_WALL || game->wallrowcol[row][col-1] == HORIZONTAL_WALL)){
+        return 0;
+    }
+
+    if( orientation == VERTICAL_WALL && (game->wallrowcol[row][col] == VERTICAL_WALL || game->wallrowcol[row+1][col] == VERTICAL_WALL || game->wallrowcol[row-1][col] == VERTICAL_WALL)){
+        return 0;
+    }
+
+    game->players[current].wallsremaining--;
     game->wallrowcol[row][col]= preview->orientation;
     game->currentPlayer = 1-game->currentPlayer;
+    return 1;
 
 }

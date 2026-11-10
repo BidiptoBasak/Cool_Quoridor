@@ -34,16 +34,19 @@ int main(){
 
         printf("\nPress M to switch mode, Q to quit\n");
 
+        if( mode == MOVE_MODE ){
+            printf("Mode: Move\n");
+            printf("Press W/A/S/D to move");
+        }
+        else if (mode == WALL_MODE){
+            printf("Mode: Wall\n");
+            printf("Press R to Rotate Wall\n");
+            printf("Use W/A/S/D to navigate preview, Press Enter to place wall\n");
+        }
+
         if(invalid_move == 1){
             printf("Invalid Move\n");
             invalid_move = 0;
-        }
-
-        if( mode == MOVE_MODE ){
-            printf("Mode: Move");
-        }
-        else if (mode == WALL_MODE){
-            printf("Mode: Wall");
         }
 
         fflush(stdout);
@@ -77,9 +80,13 @@ int main(){
                                    preview.orientation = VERTICAL_WALL;}
                                 else{preview.orientation = HORIZONTAL_WALL;}
                                 continue;
-            case '\n':place_wall(&game, &preview);
-                mode=MOVE_MODE;
-                continue;  
+            case '\n':  if(place_wall(&game, &preview)==1){
+                            mode=MOVE_MODE;
+                        }
+                        else{
+                            invalid_move = 1;
+                        }
+                        continue;  
             }
             
             if (next.row >= 0 && next.row < BOARD_SIZE - 1 && next.col >= 0 && next.col < BOARD_SIZE - 1) {

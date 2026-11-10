@@ -36,7 +36,7 @@ void initialize_game(GameState *game);
 
 int move_pawn(GameState *game,  int rowchange, int colchange);
 
-void place_wall(GameState *game, const wall *preview);
+int place_wall(GameState *game, const wall *preview);
 
 #endif
 
