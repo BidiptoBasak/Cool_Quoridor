@@ -10,21 +10,29 @@
 
 Two Player Quoridor Game
 
-## Controls
-
- w - Move forward
- s - Move backward
- a/d - Move left/right
- m - switch mode (Move or Wall)
- q - quit game
-
 ---
 
-Recommended (optional) file structure:
+## Controls
 
-```
-├── src/        # All C source (.c) files
-├── include/    # All header (.h) files
-├── Makefile    # Build automation
-└── README.md   # Documentation & running instructions
-```
+ m - switch mode (Move or Wall)\
+ 
+ In Move Mode:\
+ 
+ w - Move forward\
+ s - Move backward\
+ a/d - Move left/right\
+ 
+ In Wall Mode:\
+ 
+ r - Rotate Wall Preview\ 
+ 
+ w - Move forward (preview)\
+ s - Move backward (preview)\
+ a/d - Move left/right (preview)\
+ 
+ 'Enter' to place wall\
+ 
+ q - quit game\
+
+
+

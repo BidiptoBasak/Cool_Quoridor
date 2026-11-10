@@ -73,12 +73,18 @@ int main(){
             case 'S': case 's': next.row++; break;
             case 'A': case 'a': next.col--; break;
             case 'D': case 'd': next.col++; break;
+            case 'R': case 'r': if(preview.orientation == HORIZONTAL_WALL){
+                                   preview.orientation = VERTICAL_WALL;}
+                                else{preview.orientation = HORIZONTAL_WALL;}
+                                continue;
             case '\n':place_wall(&game, &preview);
                 mode=MOVE_MODE;
                 continue;  
             }
             
-            preview.wall_position = next;
+            if (next.row >= 0 && next.row < BOARD_SIZE - 1 && next.col >= 0 && next.col < BOARD_SIZE - 1) {
+                preview.wall_position = next;
+            }
 
             continue;
         }
