@@ -11,7 +11,7 @@ build:
 	$(CC) $(CFLAGS) $(SOURCES) -o $(TARGET)
 
 run: build
-	./$(TARGET)
+	./$(TARGET) 
 
 clean:
 	$(RM) $(TARGET)
