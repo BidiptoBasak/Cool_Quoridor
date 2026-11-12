@@ -16,8 +16,30 @@ void initialize_game(GameState *game){
         },
         .currentPlayer = 0
     }; 
+
+    // game->wallrowcol[0][1] = HORIZONTAL_WALL;
 }
 
+int wall_blocks_step(const GameState *game, Position from, Position to){
+    int row;
+    int col;
+    if(from.row < to.row){
+        row = from.row;
+    }
+    else row = to.row;
+
+    if(from.col < to.col){
+        col = from.col;
+    }
+    else col = to.col;
+
+    if(from.row == to.row){
+        return (game->wallrowcol[row][col] == VERTICAL_WALL || game->wallrowcol[row-1][col] == VERTICAL_WALL);
+    }
+    else{
+        return (game->wallrowcol[row][col] == HORIZONTAL_WALL || game->wallrowcol[row][col-1] == HORIZONTAL_WALL);
+    }
+}
 int move_pawn(GameState *game,  int rowchange, int colchange){
 
     int current = game->currentPlayer;
@@ -33,6 +55,8 @@ int move_pawn(GameState *game,  int rowchange, int colchange){
     Position opponent_position = game->players[other].position;
 
     if(next_position.row == opponent_position.row && next_position.col == opponent_position.col) return 0;
+
+    if(wall_blocks_step(game, game->players[current].position, next_position)) return 0;
 
     game->players[current].position = next_position;
     game->currentPlayer = other;

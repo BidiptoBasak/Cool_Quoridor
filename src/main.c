@@ -36,7 +36,7 @@ int main(){
 
         if( mode == MOVE_MODE ){
             printf("Mode: Move\n");
-            printf("Press W/A/S/D to move");
+            printf("Press W/A/S/D to move\n");
         }
         else if (mode == WALL_MODE){
             printf("Mode: Wall\n");

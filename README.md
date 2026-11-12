@@ -14,25 +14,25 @@ Two Player Quoridor Game
 
 ## Controls
 
- m - switch mode (Move or Wall)\
+ m - switch mode (Move or Wall)
  
- In Move Mode:\
+ In Move Mode:
  
  w - Move forward\
  s - Move backward\
- a/d - Move left/right\
+ a/d - Move left/right
  
- In Wall Mode:\
+ In Wall Mode:
  
- r - Rotate Wall Preview\ 
+ r - Rotate Wall Preview
  
  w - Move forward (preview)\
  s - Move backward (preview)\
- a/d - Move left/right (preview)\
+ a/d - Move left/right (preview)
  
- 'Enter' to place wall\
+ 'Enter' to place wall
  
- q - quit game\
+ q - quit game
 
 
 
