@@ -1,5 +1,4 @@
 #include"game.h"
-#include <threads.h>
 
 void initialize_game(GameState *game){
 
@@ -40,6 +39,7 @@ int wall_blocks_step(const GameState *game, Position from, Position to){
         return (game->wallrowcol[row][col] == HORIZONTAL_WALL || game->wallrowcol[row][col-1] == HORIZONTAL_WALL);
     }
 }
+
 int move_pawn(GameState *game,  int rowchange, int colchange){
 
     int current = game->currentPlayer;
@@ -63,7 +63,44 @@ int move_pawn(GameState *game,  int rowchange, int colchange){
 
     return 1;
 }
+int check_path(const GameState *game, Position current , int goal_row , int visited[BOARD_SIZE][BOARD_SIZE] ){
+    
+    if(current.row == goal_row){
+        return 1;
+    }
+    visited[current.row][current.col] = 1;
+    Position neighbour[] = {
+        {current.row+1, current.col},
+        {current.row-1, current.col},
+        {current.row, current.col+1},
+        {current.row, current.col-1},
+    };
 
+    for(int i=0 ; i<4 ; i++){
+
+        Position next = neighbour[i];
+        if(next.row>=0 && next.row<BOARD_SIZE && next.col>=0 && next.col<BOARD_SIZE){
+            if(wall_blocks_step(game, current, next) || visited[next.row][next.col]){
+                continue;
+            }
+            if(check_path(game, next, goal_row, visited)){
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+int player_has_path(GameState *game, int player){
+    int visited[BOARD_SIZE][BOARD_SIZE] = {0};
+    int goal_row;
+    if(player == 0){
+        goal_row = BOARD_SIZE-1;
+    }else goal_row = 0;
+
+    return (check_path(game,game->players[player].position, goal_row, visited )) ;
+
+}
 int place_wall(GameState *game, const wall *preview){
 
     int row = preview->wall_position.row;
@@ -80,6 +117,13 @@ int place_wall(GameState *game, const wall *preview){
     }
 
     if( orientation == VERTICAL_WALL && (game->wallrowcol[row][col] == VERTICAL_WALL || game->wallrowcol[row+1][col] == VERTICAL_WALL || game->wallrowcol[row-1][col] == VERTICAL_WALL)){
+        return 0;
+    }
+
+    GameState trial = *game;
+    trial.wallrowcol[row][col] = orientation;
+
+    if( !player_has_path(&trial, 0) || !player_has_path(&trial, 1) ){
         return 0;
     }
 
