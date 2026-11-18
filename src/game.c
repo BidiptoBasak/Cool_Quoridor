@@ -33,10 +33,10 @@ int wall_blocks_step(const GameState *game, Position from, Position to){
     else col = to.col;
 
     if(from.row == to.row){
-        return (game->wallrowcol[row][col] == VERTICAL_WALL || game->wallrowcol[row-1][col] == VERTICAL_WALL);
+        return ((row < BOARD_SIZE-1 && game->wallrowcol[row][col] == VERTICAL_WALL) || (row > 0 && game->wallrowcol[row-1][col] == VERTICAL_WALL));
     }
     else{
-        return (game->wallrowcol[row][col] == HORIZONTAL_WALL || game->wallrowcol[row][col-1] == HORIZONTAL_WALL);
+        return ((col < BOARD_SIZE-1 && game->wallrowcol[row][col] == HORIZONTAL_WALL) || (col > 0 && game->wallrowcol[row][col-1] == HORIZONTAL_WALL));
     }
 }
 
@@ -112,11 +112,11 @@ int place_wall(GameState *game, const wall *preview){
         return 0;
     }
 
-    if( orientation == HORIZONTAL_WALL && (game->wallrowcol[row][col] == HORIZONTAL_WALL || game->wallrowcol[row][col+1] == HORIZONTAL_WALL || game->wallrowcol[row][col-1] == HORIZONTAL_WALL)){
+    if( orientation == HORIZONTAL_WALL && ((col > 0 && game->wallrowcol[row][col-1] == HORIZONTAL_WALL )|| (col+1 < BOARD_SIZE-1 && game->wallrowcol[row][col+1] == HORIZONTAL_WALL ))){
         return 0;
     }
 
-    if( orientation == VERTICAL_WALL && (game->wallrowcol[row][col] == VERTICAL_WALL || game->wallrowcol[row+1][col] == VERTICAL_WALL || game->wallrowcol[row-1][col] == VERTICAL_WALL)){
+    if( orientation == VERTICAL_WALL && ((row > 0 && game->wallrowcol[row-1][col] == VERTICAL_WALL) || (row+1 < BOARD_SIZE-1 && game->wallrowcol[row+1][col] == VERTICAL_WALL))){
         return 0;
     }
 
