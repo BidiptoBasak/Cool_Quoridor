@@ -1,6 +1,6 @@
-#include<stdio.h>
-#include<termios.h>
-#include<unistd.h>
+#include <stdio.h>
+#include <termios.h>
+#include <unistd.h>
 #include "input.h"
 
 int readkey(){
@@ -16,7 +16,7 @@ int readkey(){
     settings.c_cc[VMIN] = 1;
     settings.c_cc[VTIME] = 0;
 
-    if(tcsetattr(STDIN_FILENO, TCSANOW, &settings)==-1){
+    if(tcsetattr(STDIN_FILENO, TCSANOW, &settings)==-1){        
         return EOF;
     }
 

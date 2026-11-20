@@ -38,5 +38,7 @@ int move_pawn(GameState *game,  int rowchange, int colchange);
 
 int place_wall(GameState *game, const wall *preview);
 
+int winner(GameState *game);
+
 #endif
 

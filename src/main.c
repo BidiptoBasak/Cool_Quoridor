@@ -31,6 +31,16 @@ int main(){
         printf("\033[2J\033[H");
         if(mode == WALL_MODE) printboard(&game, &preview);
         else printboard(&game,NULL);
+        int result = winner(&game);
+
+        if(result == 0){
+            printf("\nPlayer 1 WINS, Player 2 Skill Issue\n");
+            break;
+        }
+        if(result == 1){
+            printf("\nPlayer 2 WINS, Player 1 Skill Issue\n");
+            break;
+        }
 
         printf("\nPress M to switch mode, Q to quit\n");
 

@@ -63,6 +63,7 @@ int move_pawn(GameState *game,  int rowchange, int colchange){
 
     return 1;
 }
+
 int check_path(const GameState *game, Position current , int goal_row , int visited[BOARD_SIZE][BOARD_SIZE] ){
     
     if(current.row == goal_row){
@@ -101,6 +102,7 @@ int player_has_path(GameState *game, int player){
     return (check_path(game,game->players[player].position, goal_row, visited )) ;
 
 }
+
 int place_wall(GameState *game, const wall *preview){
 
     int row = preview->wall_position.row;
@@ -132,4 +134,14 @@ int place_wall(GameState *game, const wall *preview){
     game->currentPlayer = 1-game->currentPlayer;
     return 1;
 
+}
+
+int winner(GameState *game){
+    if(game->players[0].position.row == 0){
+        return 0;
+    }
+    if(game->players[1].position.row == BOARD_SIZE-1){
+        return 1;
+    }
+    return -1;
 }
