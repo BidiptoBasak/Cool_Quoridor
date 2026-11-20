@@ -54,9 +54,15 @@ int move_pawn(GameState *game,  int rowchange, int colchange){
     
     Position opponent_position = game->players[other].position;
 
-    if(next_position.row == opponent_position.row && next_position.col == opponent_position.col) return 0;
-
     if(wall_blocks_step(game, game->players[current].position, next_position)) return 0;
+
+    if(next_position.row == opponent_position.row && next_position.col == opponent_position.col){
+        next_position.row += rowchange;
+        next_position.col += colchange;
+        if(next_position.row < 0 || next_position.row >= BOARD_SIZE || next_position.col < 0 || next_position.col >= BOARD_SIZE) return 0;
+        if(wall_blocks_step(game, opponent_position, next_position)) return 0;
+
+    } 
 
     game->players[current].position = next_position;
     game->currentPlayer = other;
@@ -137,10 +143,10 @@ int place_wall(GameState *game, const wall *preview){
 }
 
 int winner(GameState *game){
-    if(game->players[0].position.row == 0){
+    if(game->players[0].position.row == BOARD_SIZE-1){
         return 0;
     }
-    if(game->players[1].position.row == BOARD_SIZE-1){
+    if(game->players[1].position.row == 0){
         return 1;
     }
     return -1;
