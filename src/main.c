@@ -32,7 +32,7 @@ int main(){
         if(mode == WALL_MODE) printboard(&game, &preview);
         else printboard(&game,NULL);
         int result = winner(&game);
-
+        printf("\nWalls remaining — Player 1: %d | Player 2: %d\n", game.players[0].wallsremaining, game.players[1].wallsremaining);
         if(result == 0){
             printf("\nPlayer 1 WINS, Player 2 Skill Issue\n");
             break;
