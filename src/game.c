@@ -13,56 +13,83 @@ void initialize_game(GameState *game){
                 .wallsremaining = INITIAL_WALLS
             }
         },
-        .currentPlayer = 0
+        .currentPlayer = 0,
+        .mode = MOVE_MODE,
+        .invalid_move = 0
     }; 
 
-    // game->wallrowcol[0][1] = HORIZONTAL_WALL;
 }
 
 int wall_blocks_step(const GameState *game, Position from, Position to){
     int row;
     int col;
-    if(from.row < to.row){
+    if (from.row < to.row) {
         row = from.row;
     }
     else row = to.row;
 
-    if(from.col < to.col){
+    if (from.col < to.col) {
         col = from.col;
     }
     else col = to.col;
 
-    if(from.row == to.row){
-        return ((row < BOARD_SIZE-1 && game->wallrowcol[row][col] == VERTICAL_WALL) || (row > 0 && game->wallrowcol[row-1][col] == VERTICAL_WALL));
+    if (from.row == to.row) {
+        return (
+            (row < BOARD_SIZE-1 && game->wallrowcol[row][col] == VERTICAL_WALL) ||
+            (row > 0 && game->wallrowcol[row-1][col] == VERTICAL_WALL)
+        );
     }
-    else{
-        return ((col < BOARD_SIZE-1 && game->wallrowcol[row][col] == HORIZONTAL_WALL) || (col > 0 && game->wallrowcol[row][col-1] == HORIZONTAL_WALL));
+    else {
+        return (
+            (col < BOARD_SIZE-1 && game->wallrowcol[row][col] == HORIZONTAL_WALL) ||
+            (col > 0 && game->wallrowcol[row][col-1] == HORIZONTAL_WALL)
+        );
     }
 }
 
-int move_pawn(GameState *game,  int rowchange, int colchange){
+int move_pawn(GameState *game,  int rowchange, int colchange) {
 
     int current = game->currentPlayer;
     int other = 1-current;
 
-    Position next_position = game->players[current].position;
+    Position initial_position = game->players[current].position;
+    Position opponent_position = game->players[other].position;
+    Position next_position = initial_position;
 
     next_position.row += rowchange;
     next_position.col += colchange;
 
-    if(next_position.row < 0 || next_position.row >= BOARD_SIZE || next_position.col < 0 || next_position.col >= BOARD_SIZE) return 0;
+    if (next_position.row < 0 || next_position.row >= BOARD_SIZE ||
+       next_position.col < 0 || next_position.col >= BOARD_SIZE) return 0;
     
-    Position opponent_position = game->players[other].position;
+    if (rowchange != 0 && colchange != 0){
 
-    if(wall_blocks_step(game, game->players[current].position, next_position)) return 0;
+        if (!((initial_position.row == opponent_position.row &&
+              next_position.col == opponent_position.col)   ||
+             (initial_position.col == opponent_position.col &&
+              next_position.row == opponent_position.row)
+        )) return 0;
 
-    if(next_position.row == opponent_position.row && next_position.col == opponent_position.col){
-        next_position.row += rowchange;
-        next_position.col += colchange;
-        if(next_position.row < 0 || next_position.row >= BOARD_SIZE || next_position.col < 0 || next_position.col >= BOARD_SIZE) return 0;
-        if(wall_blocks_step(game, opponent_position, next_position)) return 0;
+        if (wall_blocks_step(game, initial_position, opponent_position)) return 0;
+        if (wall_blocks_step(game, opponent_position, next_position)) return 0;
 
-    } 
+        Position beyond = opponent_position;
+        beyond.row += (opponent_position.row - initial_position.row);
+        beyond.col += (opponent_position.col - initial_position.col);
+
+        if (!(beyond.row < 0 || beyond.row >= BOARD_SIZE || beyond.col < 0 || beyond.col >= BOARD_SIZE)&&(!wall_blocks_step(game, opponent_position, beyond))) return 0;
+    }
+    else{
+        if (wall_blocks_step(game, game->players[current].position, next_position)) return 0;
+
+        if (next_position.row == opponent_position.row && next_position.col == opponent_position.col){
+            next_position.row += rowchange;
+            next_position.col += colchange;
+            if(next_position.row < 0 || next_position.row >= BOARD_SIZE ||
+               next_position.col < 0 || next_position.col >= BOARD_SIZE) return 0;
+            if(wall_blocks_step(game, opponent_position, next_position)) return 0;
+        } 
+    }
 
     game->players[current].position = next_position;
     game->currentPlayer = other;
@@ -142,7 +169,7 @@ int place_wall(GameState *game, const wall *preview){
 
 }
 
-int winner(GameState *game){
+int winner(const GameState *game){
     if(game->players[0].position.row == BOARD_SIZE-1){
         return 0;
     }

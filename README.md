@@ -9,30 +9,35 @@
 ### Project Details
 
 Two Player Quoridor Game
-
 ---
+
+Player 1 starts at the top of the 9×9 board and aims for the bottom row. Player 2 starts at the bottom and aims for the top row. On each turn, a player can move their pawn or place a wall. The first player to reach their goal row wins.
+
+
+## Build and run
+
+
+| Command | What it does |
+| --- | --- |
+| `make` or `make build` | Builds `cool_quoridor` |
+| `make run` | Builds and starts the game |
+| `make clean` | Removes the executable |
 
 ## Controls
 
- m - switch mode (Move or Wall)
- 
- In Move Mode:
- 
- w - Move forward\
- s - Move backward\
- a/d - Move left/right
- 
- In Wall Mode:
- 
- r - Rotate Wall Preview
- 
- w - Move forward (preview)\
- s - Move backward (preview)\
- a/d - Move left/right (preview)
- 
- 'Enter' to place wall
- 
- q - quit game
+The game reads one key at a time. Letter keys work in uppercase and lowercase. Directions are relative to the screen for both players.
+
+| Key | Move mode | Wall mode |
+| --- | --- | --- |
+| `W` / `A` / `S` / `D` | Move up / left / down / right | Move the wall preview |
+| `T` / `Y` | Move diagonally up-left / up-right | — |
+| `G` / `H` | Move diagonally down-left / down-right | — |
+| `R` | — | Rotate the wall preview |
+| `Enter` | — | Attempt to place the wall |
+| `M` | Switch to wall mode | Switch to move mode |
+| `Q` | Quit | Quit |
+
+`1` and `2` mark the pawns, `&` marks the wall preview, and `#` marks placed walls. 
 
 
 

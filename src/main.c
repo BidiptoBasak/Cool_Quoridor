@@ -3,10 +3,6 @@
 #include "display.h"
 #include "input.h"
 
-enum Mode{
-    MOVE_MODE,
-    WALL_MODE
-};
 
 int main(){
     #ifdef _WIN32
@@ -16,50 +12,33 @@ int main(){
     GameState game;
 
     initialize_game(&game);
-    // readkey();
 
-    enum Mode mode = MOVE_MODE;
     wall preview ={
         .wall_position = {3,3},
         .orientation = HORIZONTAL_WALL
     };
-    int invalid_move = 0;
     
-
     while (1){
 
-        printf("\033[2J\033[H");
-        if(mode == WALL_MODE) printboard(&game, &preview);
+        // printf("\033[2J\033[H");
+
+        if(game.mode == WALL_MODE) printboard(&game, &preview);
         else printboard(&game,NULL);
+
         int result = winner(&game);
-        printf("\nWalls remaining — Player 1: %d | Player 2: %d\n", game.players[0].wallsremaining, game.players[1].wallsremaining);
         if(result == 0){
-            printf("\nPlayer 1 WINS, Player 2 Skill Issue\n");
             break;
         }
         if(result == 1){
-            printf("\nPlayer 2 WINS, Player 1 Skill Issue\n");
             break;
         }
 
-        printf("\nPress M to switch mode, Q to quit\n");
-
-        if( mode == MOVE_MODE ){
-            printf("Mode: Move\n");
-            printf("Press W/A/S/D to move\n");
-        }
-        else if (mode == WALL_MODE){
-            printf("Mode: Wall\n");
-            printf("Press R to Rotate Wall\n");
-            printf("Use W/A/S/D to navigate preview, Press Enter to place wall\n");
-        }
-
-        if(invalid_move == 1){
-            printf("Invalid Move\n");
-            invalid_move = 0;
-        }
-
         fflush(stdout);
+
+        if(game.invalid_move == 1){
+            printf("Invalid Move\n");
+            game.invalid_move = 0;
+        }
 
         int key = readkey();
 
@@ -68,16 +47,16 @@ int main(){
         }
 
         if(key == 'm'|| key == 'M'){
-            if( mode == MOVE_MODE){
-                mode = WALL_MODE;
+            if( game.mode == MOVE_MODE){
+                game.mode = WALL_MODE;
             }
             else{
-                mode = MOVE_MODE;
+                game.mode = MOVE_MODE;
             }
             continue;
         }
 
-        if(mode == WALL_MODE){
+        if(game.mode == WALL_MODE){
             
             Position next = preview.wall_position;
 
@@ -91,10 +70,10 @@ int main(){
                                 else{preview.orientation = HORIZONTAL_WALL;}
                                 continue;
             case '\n':  if(place_wall(&game, &preview)==1){
-                            mode=MOVE_MODE;
+                            game.mode=MOVE_MODE;
                         }
                         else{
-                            invalid_move = 1;
+                            game.invalid_move = 1;
                         }
                         continue;  
             }
@@ -108,18 +87,21 @@ int main(){
 
         int rowchange = 0;
         int colchange = 0;
-        int forward = (game.currentPlayer == 0) ? 1 : -1;
 
         switch (key){
-            case 'W': case 'w': rowchange = forward; break;
-            case 'S': case 's': rowchange = -forward; break;
+            case 'W': case 'w': rowchange = -1; break;
+            case 'S': case 's': rowchange = 1; break;
             case 'A': case 'a': colchange = -1; break;
             case 'D': case 'd': colchange = 1; break;
+            case 'T': case 't': rowchange = -1 ; colchange = -1; break;
+            case 'Y': case 'y': rowchange = -1 ; colchange = 1; break;
+            case 'G': case 'g': rowchange = 1 ; colchange = -1; break;
+            case 'H': case 'h': rowchange = 1 ; colchange = 1; break;
             default: continue;
         }
 
         if(move_pawn(&game, rowchange, colchange)!=1){
-            invalid_move = 1;
+            game.invalid_move = 1;
         }
         
     

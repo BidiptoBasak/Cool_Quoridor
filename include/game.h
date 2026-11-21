@@ -15,7 +15,12 @@ typedef struct{
     int wallsremaining;
 }Player;
 
-typedef enum {
+typedef enum{
+    MOVE_MODE,
+    WALL_MODE
+}Mode;
+
+typedef enum{
     NO_WALL,
     HORIZONTAL_WALL,
     VERTICAL_WALL
@@ -30,6 +35,8 @@ typedef struct{
     Player players[PLAYER_COUNT];
     int currentPlayer;
     wall_orientation wallrowcol[BOARD_SIZE-1][BOARD_SIZE-1];
+    Mode mode;
+    int invalid_move;
 }GameState;
 
 void initialize_game(GameState *game);
@@ -38,7 +45,7 @@ int move_pawn(GameState *game,  int rowchange, int colchange);
 
 int place_wall(GameState *game, const wall *preview);
 
-int winner(GameState *game);
+int winner(const GameState *game);
 
 #endif
 

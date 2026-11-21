@@ -14,6 +14,8 @@ char vertical_wall(const GameState *game,const wall *preview, int i , int j){
 }
 void printboard(const GameState *game, const wall *preview){
 
+    printf("\033[2J\033[H");
+
     for(int i=0 ; i<BOARD_SIZE ; i++){
         //Top dashed
         for( int j=0 ; j<BOARD_SIZE ; j++){
@@ -66,7 +68,34 @@ void printboard(const GameState *game, const wall *preview){
         }
         printf("+\n");
 
-        printf("\nCurrent Player: %d", game->currentPlayer+1);   
+        printf("\nCurrent Player: %d", game->currentPlayer+1); 
+        
+        int result = winner(game);
+
+        printf("\nWalls remaining — Player 1: %d | Player 2: %d\n", game->players[0].wallsremaining, game->players[1].wallsremaining);
+        
+        if(result == 0){
+            printf("\nPlayer 1 WINS, Player 2 Skill Issue\n");
+            return;
+        }
+        if(result == 1){
+            printf("\nPlayer 2 WINS, Player 1 Skill Issue\n");
+            return;
+        }
+
+        printf("\nPress M to switch mode, Q to quit\n");
+
+        if( game->mode == MOVE_MODE ){
+            printf("Mode: Move\n");
+            printf("Press W/A/S/D to Move\n");
+            printf("Press T/Y/G/H to Move Diagonally\n");
+        }
+        else if (game->mode == WALL_MODE){
+            printf("Mode: Wall\n");
+            printf("Press R to Rotate Wall\n");
+            printf("Use W/A/S/D to navigate preview, Press Enter to place wall\n");
+        }
+  
 
     return;
 }
