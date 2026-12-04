@@ -39,5 +39,12 @@ The game reads one key at a time. Letter keys work in uppercase and lowercase. D
 
 `1` and `2` mark the pawns, `&` marks the wall preview, and `#` marks placed walls. 
 
+## TODOs
+
+1. Add colors to the pawns and walls.
+2. Supported in Windows and MacOS.
+3. Choose player name before the game.
+4. Play Again and Quit option after match.
+5. ASCII/ANSI art for winner.
 
 
